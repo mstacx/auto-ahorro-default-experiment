@@ -40,6 +40,8 @@ python analisis/informe.py
 python analisis/nuevo.py ruta/al/auto_ahorro_default.csv
 ```
 
+Los dos primeros necesitan `datos/piloto_marzo_2026.csv`. Los datos de los participantes no se publican; pídelos a los autores. El informe solo muestra resultados anónimos.
+
 El último usa el CSV que oTree entrega en Data, en la descarga de la app `auto_ahorro_default`.
 
 ## En el servidor
@@ -55,7 +57,7 @@ Define estas variables: `OTREE_ADMIN_PASSWORD`, `OTREE_SECRET_KEY`, `OTREE_AUTH_
 | `auto_ahorro_default/tests.py` | bots |
 | `_static/` | estilos y panel de decisión |
 | `analisis/` | reanálisis del piloto, análisis nuevo e informe |
-| `datos/piloto_marzo_2026.csv` | datos del piloto (diseño anterior) |
+| `datos/` | datos de participantes; solo local, git la ignora |
 
 El código del piloto está en el historial de git (commit `ae21cfa`).
 

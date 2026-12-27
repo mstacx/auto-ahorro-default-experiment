@@ -28,6 +28,8 @@ CAMPOS = {
 
 def cargar():
     """Una fila por persona y ronda, solo quienes completaron las 12 rondas."""
+    if not RUTA.exists():
+        raise SystemExit(f"Falta {RUTA}. Los datos del piloto no se publican; pídelos a los autores.")
     ancho = pd.read_csv(RUTA)
     partes = []
     for r in RONDAS:

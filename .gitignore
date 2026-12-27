@@ -28,5 +28,5 @@ __temp*
 
 # bots
 _bots*
-# Datos de bots
-datos/simulados/
+# Datos de participantes: nunca se suben al repositorio público
+datos/
