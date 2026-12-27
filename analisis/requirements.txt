@@ -1,0 +1,5 @@
+# Análisis (no hace falta en el servidor)
+numpy
+pandas
+scipy
+statsmodels

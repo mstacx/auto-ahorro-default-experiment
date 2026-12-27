@@ -1,0 +1,4 @@
+<table class="tabla-puntos">
+  <tr><th scope="row">Si gastas en la ronda</th>{{ for fila in tabla }}<td>{{ fila.0 }}</td>{{ endfor }}</tr>
+  <tr><th scope="row">Ganas estos puntos</th>{{ for fila in tabla }}<td><b>{{ fila.1 }}</b></td>{{ endfor }}</tr>
+</table>

@@ -1,0 +1,9 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Antes de empezar{{ endblock }}
+
+{{ block content }}
+<p>Responde estas cuatro preguntas. Puedes intentarlo las veces que necesites.</p>
+{{ include "auto_ahorro_default/tabla_puntos.html" }}
+{{ formfields }}
+{{ next_button }}
+{{ endblock }}

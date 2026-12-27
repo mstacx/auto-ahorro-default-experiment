@@ -1,0 +1,15 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Práctica{{ endblock }}
+
+{{ block content }}
+<p>Prueba la pantalla durante tres rondas. Nada de lo que hagas aquí cuenta para tu pago.</p>
+<p class="ronda-practica" id="ronda-practica"></p>
+{{ include "auto_ahorro_default/panel.html" }}
+<button type="button" class="btn btn-primary" id="confirmar" disabled>Confirmar ronda de práctica</button>
+
+<div id="fin-practica" hidden>
+  <p class="objetivo">Terminaste la práctica. Ahora empiezan las {{ C.NUM_ROUNDS }} rondas que se pagan, con el fondo en cero.</p>
+  <button class="btn btn-primary">Empezar</button>
+</div>
+<script src="{{ static 'billetera.js' }}"></script>
+{{ endblock }}

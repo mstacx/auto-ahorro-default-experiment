@@ -1,0 +1,35 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Cómo funciona{{ endblock }}
+
+{{ block content }}
+<p class="objetivo">Tu objetivo es juntar la mayor cantidad de puntos en las {{ C.NUM_ROUNDS }} rondas. Los puntos se convierten en soles; las monedas no.</p>
+
+<h3>En cada ronda</h3>
+<ol>
+  <li>Recibes un ingreso al azar, entre {{ C.INGRESO_MIN }} y {{ C.INGRESO_MAX }} monedas.</li>
+  <li>Puede tocarte una emergencia de {{ C.EMERGENCIA_MONTO }} monedas, que se descuenta sola. La probabilidad es 1 en 4 en cada ronda, sin importar lo que pasó antes.</li>
+  <li>Repartes las monedas que tienes entre gastar ahora y dejar en tu fondo.</li>
+</ol>
+
+{{ if player.tratamiento == 'default' }}
+<p class="aviso">Al empezar cada ronda, el {{ C.TASA_PORCENTAJE }}% de tu ingreso ya aparece marcado para tu fondo. Puedes cambiarlo por cualquier otra cantidad, sin costo.</p>
+{{ elif player.tratamiento == 'obligatorio' }}
+<p class="aviso">Al empezar cada ronda, el {{ C.TASA_PORCENTAJE }}% de tu ingreso pasa automáticamente a tu fondo. No puedes sacarlo en esa ronda, pero sí en las siguientes.</p>
+{{ endif }}
+
+<h3>Gastar te da puntos</h3>
+<p>Lo primero que gastas en una ronda vale más que lo último:</p>
+{{ include "auto_ahorro_default/tabla_puntos.html" }}
+
+<h3>El fondo guarda dinero para después</h3>
+<ul>
+  <li>Lo que dejas en el fondo está disponible en la ronda siguiente. No gana ni pierde valor.</li>
+  <li>El dinero en el fondo no da puntos por sí mismo. Da puntos cuando lo gastas.</li>
+  <li>En la ronda {{ C.NUM_ROUNDS }} se gasta todo lo que tengas y te da puntos según la misma tabla.</li>
+</ul>
+
+<h3>Tu pago</h3>
+<p>Recibes S/ {{ session.config.participation_fee }} por participar, más S/ {{ soles_por_punto }} por cada punto que pase de {{ puntos_base }}. Una persona que junta 1000 puntos gana S/ 15 adicionales.</p>
+
+{{ next_button }}
+{{ endblock }}

@@ -1,0 +1,13 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Tu pago{{ endblock }}
+
+{{ block content }}
+<p class="pago">S/ {{ total }}</p>
+<table class="desglose">
+  <tr><th scope="row">Por participar</th><td>S/ {{ fijo }}</td></tr>
+  <tr><th scope="row">Juntaste {{ total_puntos }} puntos. Se pagan los que pasan de {{ puntos_base }}: {{ puntos_pagados }} × S/ {{ soles_por_punto }}</th><td>S/ {{ variable }}</td></tr>
+</table>
+<p>Quédate en tu sitio. Te llamaremos para pagarte. Gracias por participar.</p>
+<div id="historial"></div>
+<script src="{{ static 'billetera.js' }}"></script>
+{{ endblock }}

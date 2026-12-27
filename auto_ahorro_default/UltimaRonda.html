@@ -1,0 +1,16 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Ronda {{ C.NUM_ROUNDS }} de {{ C.NUM_ROUNDS }}{{ endblock }}
+
+{{ block content }}
+<dl class="cuenta">
+  <div><dt>Tenías en el fondo</dt><dd>{{ player.fondo_inicial }}</dd></div>
+  <div><dt>Recibes</dt><dd>+{{ player.ingreso }}</dd></div>
+  {{ if player.emergencia }}<div class="hay-emergencia"><dt>Emergencia</dt><dd>−{{ player.emergencia }}</dd></div>
+  {{ else }}<div><dt>Sin emergencia</dt><dd>0</dd></div>{{ endif }}
+  <div class="total"><dt>Se gasta todo</dt><dd>{{ player.disponible }}</dd></div>
+</dl>
+<p class="objetivo">Es la última ronda: gastas {{ player.disponible }} y ganas {{ puntos_ronda }} puntos.</p>
+{{ next_button }}
+<div id="historial"></div>
+<script src="{{ static 'billetera.js' }}"></script>
+{{ endblock }}

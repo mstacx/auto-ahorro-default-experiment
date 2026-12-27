@@ -1,0 +1,20 @@
+{{ extends "global/Page.html" }}
+{{ block title }}Estudio sobre decisiones con dinero{{ endblock }}
+
+{{ block content }}
+<p>Vas a administrar una billetera digital durante {{ C.NUM_ROUNDS }} rondas. Toma unos 20 minutos.</p>
+
+<ul>
+  <li>Te pagamos en soles al terminar. El monto depende de tus decisiones y de la suerte.</li>
+  <li>Participar es voluntario. Puedes retirarte cuando quieras cerrando la página.</li>
+  <li>No pedimos tu nombre. Las respuestas se analizan en conjunto y solo con fines académicos.</li>
+  <li>Todo lo que te decimos en estas instrucciones es cierto.</li>
+</ul>
+
+<p>Trabaja en silencio y sin usar el celular. Si tienes una duda, levanta la mano.</p>
+
+<label class="casilla">{{ form.acepta }} <span>He leído la información y acepto participar.</span></label>
+{{ formfield_errors 'acepta' }}
+
+{{ next_button }}
+{{ endblock }}

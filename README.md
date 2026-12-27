@@ -1,59 +1,64 @@
-# Auto-Ahorro por Default en Billeteras Digitales
+# Auto-ahorro por default en billeteras digitales
 
-Este repositorio contiene el código y la implementación de un experimento económico desarrollado en **oTree** para el **Laboratorio de Economía Experimental (LEEL)**.
+Experimento en [oTree](https://www.otree.org) para el Laboratorio de Economía Experimental de Lima (LEEL). Mide si marcar por adelantado un 10% del ingreso para el ahorro cambia lo que la gente decide, aunque pueda cambiarlo sin costo.
 
-El objetivo del experimento es analizar cómo los mecanismos de **ahorro automático (defaults de ahorro)** influyen en las decisiones de consumo y ahorro de los individuos cuando reciben ingresos periódicos y enfrentan posibles shocks financieros.
+Cada participante administra una billetera durante 12 rondas. Recibe un ingreso, puede sufrir una emergencia y reparte su dinero entre gastar ahora y dejarlo en un fondo. Gastar da puntos con rendimientos decrecientes, y los puntos se pagan en soles.
 
-El proyecto busca evaluar si una política de _“save first”_ —en la cual una parte del ingreso se destina automáticamente al ahorro— puede modificar el comportamiento financiero de los participantes en comparación con un escenario donde el ahorro depende únicamente de decisiones activas.
+- [Informe](informe/informe.html): reanálisis del piloto de marzo de 2026 y razones del rediseño (ábrelo en el navegador)
+- [Diseño experimental](docs/diseno_experimental.md): función de pagos, hipótesis y plan de análisis
 
----
+## Correrlo en tu computadora
 
-## Objetivo del experimento
+Requiere Python 3.13. En PowerShell, desde esta carpeta:
 
-El experimento estudia el impacto de un **mecanismo de auto-ahorro predeterminado** sobre el comportamiento económico individual. En particular, se busca analizar:
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+otree devserver
+```
 
-- Si los participantes **ahorran más cuando existe un default automático**.
-- Cómo los individuos ajustan sus decisiones de **consumo y ahorro manual**.
-- Qué ocurre cuando enfrentan **shocks inesperados de liquidez**.
-- Si la existencia de un mecanismo automático mejora la **capacidad de acumulación de ahorro**.
+Abre http://localhost:8000. El entorno tiene que estar activado, porque `devserver` vuelve a llamar a `otree`.
 
-Este tipo de intervención se inspira en políticas de economía del comportamiento aplicadas en productos financieros digitales, como funciones de ahorro automático dentro de billeteras electrónicas o aplicaciones bancarias.
+Hay dos configuraciones: `ahorro_default` (control y default) y `ahorro_tres_grupos` (agrega el ahorro obligatorio). Usa un número de participantes que sea múltiplo del número de grupos.
 
----
+## Probarlo
 
-## Diseño experimental
+```powershell
+python -m unittest discover pruebas
+pip install requests
+otree test ahorro_tres_grupos 6
+```
 
-El experimento consiste en una serie de decisiones económicas repetidas en múltiples rondas.
+## Analizar
 
-Características principales del diseño:
+Con otro entorno que tenga `analisis/requirements.txt` instalado:
 
-- **Número de rondas:** 12
-- **Ingreso por ronda:** valor aleatorio entre 80 y 120 unidades experimentales, igual para todos.
-- **Tratamientos:**
-  - **Control:** los participantes deciden cuánto ahorrar manualmente
-  - **Tratamiento:** el sistema aplica automáticamente un ahorro del **10% del ingreso**
+```powershell
+python analisis/piloto.py
+python analisis/informe.py
+python analisis/nuevo.py ruta/al/auto_ahorro_default.csv
+```
 
-- **Decisiones del participante:**
-  - Ahorro manual
-  - Consumo
+El último usa el CSV que oTree entrega en Data, en la descarga de la app `auto_ahorro_default`.
 
-- **Shock financiero:** en la **ronda 8** ocurre una reducción inesperada del balance líquido
-- **Resultados observados:**
-  - Ahorro acumulado
-  - Consumo
-  - Balance líquido
+## En el servidor
 
-El experimento se implementa utilizando **oTree**, una plataforma ampliamente utilizada para experimentos en economía y ciencias sociales.
+Define estas variables: `OTREE_ADMIN_PASSWORD`, `OTREE_SECRET_KEY`, `OTREE_AUTH_LEVEL=STUDY`, `OTREE_PRODUCTION=1` y `DATABASE_URL`.
 
----
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `auto_ahorro_default/__init__.py` | páginas, asignación y contabilidad |
+| `auto_ahorro_default/modelo.py` | función de puntos y política óptima |
+| `auto_ahorro_default/tests.py` | bots |
+| `_static/` | estilos y panel de decisión |
+| `analisis/` | reanálisis del piloto, análisis nuevo e informe |
+| `datos/piloto_marzo_2026.csv` | datos del piloto (diseño anterior) |
+
+El código del piloto está en el historial de git (commit `ae21cfa`).
 
 ## Autores
 
-Proyecto desarrollado para el **Laboratorio de Economía Experimental – Taller 2026**.
-
-- Isabella Agurto — UDEP
-- Heidi Alpiste — UPC
-- Diego Fernandez — UDEP
-- Manuel Taco — UP
-
----
+Isabella Agurto (UDEP), Heidi Alpiste (UPC), Diego Fernandez (UDEP) y Manuel Taco (UP). Taller LEEL 2026.

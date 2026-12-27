@@ -1,28 +1,48 @@
 from os import environ
 
-SESSION_CONFIG_DEFAULTS = dict(real_world_currency_per_point=1.0, participation_fee=0.0)
+SESSION_CONFIG_DEFAULTS = dict(
+    # Pago = fijo + S/ 0.05 por cada punto sobre `puntos_base`.
+    # Restar una base no cambia la decisión óptima, solo hace que decidir bien
+    # o mal se note en el pago.
+    real_world_currency_per_point=0.05,
+    participation_fee=5.00,
+    puntos_base=700,
+    # None = semilla al azar (queda guardada en la sesión)
+    semilla=None,
+)
+
 SESSION_CONFIGS = [
     dict(
-        name="auto_ahorro_default",
-        num_demo_participants=4,
+        name="ahorro_default",
+        display_name="Ahorro por default: control vs. 10% premarcado",
         app_sequence=["auto_ahorro_default"],
-    )
+        num_demo_participants=4,
+        tratamientos="control,default",
+    ),
+    dict(
+        name="ahorro_tres_grupos",
+        display_name="Ahorro por default: control vs. premarcado vs. obligatorio",
+        app_sequence=["auto_ahorro_default"],
+        num_demo_participants=6,
+        tratamientos="control,default,obligatorio",
+    ),
 ]
+
+ROOMS = [dict(name="leel", display_name="Laboratorio LEEL")]
+
+PARTICIPANT_FIELDS = ["tratamiento", "bloque", "ingresos", "emergencias"]
+SESSION_FIELDS = ["semilla_usada"]
+
 LANGUAGE_CODE = "es"
-REAL_WORLD_CURRENCY_CODE = "USD"
+REAL_WORLD_CURRENCY_CODE = "PEN"
 USE_POINTS = True
-DEMO_PAGE_INTRO_HTML = ""
-PARTICIPANT_FIELDS = []
-SESSION_FIELDS = []
 THOUSAND_SEPARATOR = ""
-AUTO_TABULATE_PAYOFFS = False
-ROOMS = []
+DEMO_PAGE_INTRO_HTML = ""
 
 ADMIN_USERNAME = "admin"
-# for security, best to set admin password in an environment variable
 ADMIN_PASSWORD = environ.get("OTREE_ADMIN_PASSWORD")
 
-SECRET_KEY = "blahblah"
+# En producción define OTREE_SECRET_KEY; el valor de respaldo es solo local.
+SECRET_KEY = environ.get("OTREE_SECRET_KEY", "solo-para-desarrollo-local")
 
-# if an app is included in SESSION_CONFIGS, you don't need to list it here
 INSTALLED_APPS = ["otree"]

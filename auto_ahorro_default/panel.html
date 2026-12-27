@@ -1,0 +1,32 @@
+<div class="panel" id="panel">
+  <dl class="cuenta">
+    <div><dt>Tenías en el fondo</dt><dd id="v-fondo"></dd></div>
+    <div><dt>Recibes</dt><dd id="v-ingreso"></dd></div>
+    <div id="caja-emergencia"><dt id="t-emergencia"></dt><dd id="v-emergencia"></dd></div>
+    <div class="total"><dt>Tienes para repartir</dt><dd id="v-disponible"></dd></div>
+  </dl>
+
+  <p class="aviso" id="aviso" hidden></p>
+
+  <div class="reparto" id="reparto">
+    <div class="lados">
+      <label for="in-fondo"><i class="marca fondo"></i>Dejar en el fondo</label>
+      <label for="in-gasto">Gastar ahora<i class="marca gasto"></i></label>
+    </div>
+    <div class="barra">
+      <div class="tramo fondo" id="tramo-fondo"></div>
+      <div class="tramo gasto" id="tramo-gasto"></div>
+      <span class="vacio" id="vacio">Haz clic en la barra para repartir, o escribe un monto</span>
+      <input type="range" id="deslizador" min="0" step="1" aria-label="Cuánto dejar en el fondo">
+    </div>
+    <div class="lados">
+      <input type="number" id="in-fondo" inputmode="numeric" step="1">
+      <input type="number" id="in-gasto" inputmode="numeric" step="1">
+    </div>
+  </div>
+
+  <div class="efecto">
+    <svg id="curva" viewBox="0 0 320 172" role="img" aria-label="Puntos según cuánto gastas en la ronda"></svg>
+    <p id="lectura" aria-live="polite"></p>
+  </div>
+</div>

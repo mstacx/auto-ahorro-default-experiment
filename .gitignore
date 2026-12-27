@@ -28,3 +28,5 @@ __temp*
 
 # bots
 _bots*
+# Datos de bots
+datos/simulados/
